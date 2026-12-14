@@ -16,6 +16,6 @@ When asked to implement Milestone 1, build a repeatable single-image evaluator f
 
 - A clean CPU environment can install the package and run offline tests without network, GPU, or GUI after dependencies are installed.
 - One official validation image and its paired semantic PNG yield a same-size prediction containing only IDs 0, 1 and 2, a ground-truth/prediction comparison, and a parseable metrics report. A synthetic smoke test verifies the workflow but cannot satisfy this real-checkpoint criterion.
-- Tests exercise RGB/BGR conversion, preservation of integer labels, the partial/ignore policy, wrong shape, unknown labels, absent classes, and a confusion matrix with known values.
+- Tests exercise RGB/BGR conversion, preservation of integer labels, PhenoBench partial-label remapping (3 → 1 and 4 → 2), explicit ignore handling, wrong shape, unknown labels, absent classes, and a confusion matrix with known values.
 - Report whether the local output was compared with official baseline predictions. Explain differences in image geometry or label policy before interpreting a score.
 - Keep this task scoped to the image path. Replay, ONNX, TensorRT, ground mapping, dashboards and nozzle simulation have later milestones. Any spray behavior in this project is virtual.

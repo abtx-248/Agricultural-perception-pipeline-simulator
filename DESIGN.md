@@ -41,7 +41,7 @@ flowchart LR
 ### Inference and labels
 
 - An inference backend accepts the configured tensor and returns logits of a declared shape and class order. Use a single CPU PyTorch path first. Load trusted checkpoint data on CPU, favor weights-only loading where supported, and validate all expected state-dict keys and shapes. The upstream recipe uses older Python, PyTorch and Lightning with a GPU-configured trainer. Isolate that environment if needed to inspect the checkpoint or generate a reference.
-- Internal IDs are 0 background (black), 1 crop (green), 2 weed (red), and 255 ignore (ground truth only). Use an explicit raw-to-internal lookup. Verify IDs 3 and 4 against the baseline loader and benchmark evaluator because the download page repeats “partial-crop” for both. A proposed simulator policy is to ignore both partial labels for the initial metric. Report a publisher-comparable score only after duplicating the official policy and documenting the difference. Reject other unexpected raw IDs.
+- Internal IDs are 0 background (black), 1 crop (green), and 2 weed (red). For PhenoBench ground truth, map raw ID 3 (partial crop) to 1 and ID 4 (partial weed) to 2. This matches the [official semantic evaluator](https://github.com/PRBonn/phenobench/blob/0edc128ef7f67c8c6577554c7d1a2e382e2ea81f/src/phenobench/evaluation/evaluate_semantics.py#L79-L100), which applies the [same remapping](https://github.com/PRBonn/phenobench/blob/0edc128ef7f67c8c6577554c7d1a2e382e2ea81f/src/phenobench/evaluation/auxiliary/convert.py#L8-L19) to ground truth and predictions before scoring all three classes. Simulator predictions already use IDs 0–2. Reserve 255 as a ground-truth-only ignore marker for inputs that explicitly define ignored pixels. Reject unexpected raw IDs.
 - Save the numeric prediction separately from the visual palette. Keep ground truth and predictions on the original pixel grid, and exclude ignored pixels from metric denominators. Optional confidence is derived from logits and should carry the model/config identity.
 
 ### Ground mapping and virtual nozzles
@@ -78,5 +78,5 @@ Use an isolated environment. Test a simple FP32 engine with that installation's 
 ## Decisions to confirm during Milestone 1
 
 - Confirm checkpoint download, digest, key layout and terms for weights, reference predictions and the exact model source.
-- Pin a working CPU Python/PyTorch/OpenCV combination and one labeled PhenoBench validation ID. Verify the upstream partial-label handling and normalizer behavior.
+- Pin a working CPU Python/PyTorch/OpenCV combination and one labeled PhenoBench validation ID. Verify upstream normalizer behavior and compare local IoU with the official evaluator on the same validation inputs before reporting benchmark parity.
 - Choose the first recorded run and camera geometry after deterministic single-camera replay works. Set usable latency and queue targets using initial measurements.
