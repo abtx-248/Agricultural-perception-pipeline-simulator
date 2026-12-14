@@ -35,7 +35,7 @@ flowchart LR
 ### Acquisition and preprocessing
 
 - A frame source yields a frame ID, source ID, sequence number, capture or replay timestamp, RGB uint8 image in HWC order, and optional calibration ID. Read outcomes distinguish a frame, end of stream, and source errors. Ground truth joins by source/frame ID outside the camera interface.
-- Start with a file, then add an ordered image sequence with explicit FPS and a simulated clock. Introduce recorded video, timestamped robotics replay and optional OpenCV USB capture through the same interface. Treat PhenoBench still-image playback as a synthetic timing workload. Decode BGR to RGB once. Raw Bayer processing belongs to a later source adapter if needed.
+- Start with a file, then add an ordered image sequence with explicit FPS and a simulated clock. Introduce recorded video, timestamped robotics replay and optional OpenCV USB capture through the same interface. Treat PhenoBench still-image playback as a synthetic timing workload. When OpenCV loads a color image as BGR, convert it to RGB at the frame-source boundary. Raw Bayer processing belongs to a later source adapter if needed.
 - Keep tensor preparation and result decoding shared between backends. Store resize, crop or padding metadata so predictions can be mapped back to source pixels. Keep 1024 × 1024 as the first reference input. Verify channel order, scaling, per-image normalization, shape and logit ordering against the [upstream ERFNet configuration and implementation](https://github.com/PRBonn/phenobench-baselines/tree/main/semantic_segmentation). The config uses a single-image normalizer and three model classes. Read label PNGs unchanged. Use nearest-neighbor resampling for discrete labels.
 
 ### Inference and labels
