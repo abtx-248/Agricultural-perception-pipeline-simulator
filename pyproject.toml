@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agricultural-perception-simulator"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9"]
+
+[project.optional-dependencies]
+erfnet = ["torch>=2.6", "wget==3.2"]
+test = ["pytest>=8"]
+
+[project.scripts]
+perception-evaluate = "perception.cli:main"

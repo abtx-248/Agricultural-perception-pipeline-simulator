@@ -1,10 +1,10 @@
 # Working on the Agricultural Perception Pipeline Simulator
 
-Read [the design roadmap](DESIGN.md) before implementing. This repository starts with a README and an MIT license. The roadmap describes proposed modules and commands.
+Read [the design roadmap](DESIGN.md) before implementing. For the current command and recorded run, see [Milestone 1 validation](docs/milestone-1.md).
 
-## Next task — Milestone 1
+## Milestone 1 implementation and acceptance
 
-When asked to implement Milestone 1, build a repeatable single-image evaluator for macOS CPU using Python, OpenCV, NumPy, and pretrained PhenoBench ERFNet in PyTorch. Use the following order.
+Milestone 1 is a repeatable single-image evaluator for macOS CPU using Python, OpenCV, NumPy, and pretrained PhenoBench ERFNet in PyTorch. Use this checklist when changing or verifying it.
 
 1. Record the official dataset version, selected validation image ID, ERFNet source revision, checkpoint URL/hash and reuse terms. Confirm the checkpoint resolves, inspect its format, and reproduce its preprocessing and class mapping. If the real model path is blocked, record the specific failure and finish the locally testable parts.
 2. Add minimal Python packaging, a documented virtual-environment setup, a headless CLI, and gitignore rules for local datasets, weights and run artifacts. Accept explicit image, semantic-mask, checkpoint, and output paths. Use a small dataset adapter to pair IDs deterministically, and report missing files, unknown labels, and shape mismatches clearly.
