@@ -15,6 +15,11 @@ def score(truth: np.ndarray, prediction: np.ndarray) -> dict:
     count = len(CLASS_NAMES)
     encoded = count * truth[valid].astype(np.int64) + prediction[valid]
     confusion = np.bincount(encoded, minlength=count**2).reshape(count, count)
+    return summarize(confusion, int(truth.size - valid.sum()))
+
+
+def summarize(confusion: np.ndarray, ignored_pixels: int) -> dict:
+    """Compute scores from summed pixel counts across one or more frames."""
     per_class = {}
     for index, name in enumerate(CLASS_NAMES):
         hits = int(confusion[index, index])
@@ -30,8 +35,8 @@ def score(truth: np.ndarray, prediction: np.ndarray) -> dict:
 
     ious = [entry["iou"] for entry in per_class.values() if entry["iou"] is not None]
     return {
-        "valid_pixels": int(valid.sum()),
-        "ignored_pixels": int(truth.size - valid.sum()),
+        "valid_pixels": int(confusion.sum()),
+        "ignored_pixels": ignored_pixels,
         "confusion_matrix": confusion.tolist(),
         "per_class": per_class,
         "mean_iou": sum(ious) / len(ious) if ious else None,

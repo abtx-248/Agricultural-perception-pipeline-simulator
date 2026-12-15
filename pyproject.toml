@@ -14,3 +14,4 @@ test = ["pytest>=8"]
 
 [project.scripts]
 perception-evaluate = "perception.cli:main"
+perception-replay = "perception.replay_cli:main"

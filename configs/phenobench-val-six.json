@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "dataset": "PhenoBench-v1.1.0",
+  "split": "val",
+  "samples": [
+    {
+      "id": "05-15_00052_P0030859",
+      "image_sha256": "c27946e22419b6da8f90c972343f70a42cadcfc9cc54805d74c33d396754351d",
+      "mask_sha256": "b6bd2b8b34aab29c285d386bd525aeca985f2104be170bfe8bbc0d8a1272a618"
+    },
+    {
+      "id": "05-15_00053_P0030859",
+      "image_sha256": "45ce929b1aabbbb7600ab6c10252e4c4513eec1ded8a5d9aa5a350ca4c36d441",
+      "mask_sha256": "91091b24fad6938b1a41420c934d48d33f066f9d8204ee60cffbdafcc189d9b4"
+    },
+    {
+      "id": "05-26_00031_P0034282",
+      "image_sha256": "67750c3dd3dfa8c7cad59f87fda2d3fceaada6d65db8445fe810cf75003f74f1",
+      "mask_sha256": "ead94a3879f48a63b672560d639b8042e46cecbdc24c20dc8b45de0bf8903fea"
+    },
+    {
+      "id": "05-26_00034_P0034282",
+      "image_sha256": "3a1c83fde96dd61529e2cd392f910929190cd3d5b06885bb87ab1f313f783cf5",
+      "mask_sha256": "48885c86a4d0b581d2b2fe577025b29f60293ac05fafdc2444037fb0382653a5"
+    },
+    {
+      "id": "06-05_00024_P0037822",
+      "image_sha256": "4c2fe61f6f797ac98e54326a90e86a62792ea1dbc6a83b7a90cc5fcd40411905",
+      "mask_sha256": "cc16d7b7b071a53bff4727c86ad03cf87f8e331191f24b496b2137ffb9a957a2"
+    },
+    {
+      "id": "06-05_00025_P0037822",
+      "image_sha256": "11095700583f9034ddb4df983db4da4f534fe926297439530237a6907a2cea95",
+      "mask_sha256": "0474656c69cd3e416b6d6b9f5dca190f3e1da131ba8d8984e7227914d5ccf875"
+    }
+  ]
+}

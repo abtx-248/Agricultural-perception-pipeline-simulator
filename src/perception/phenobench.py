@@ -1,5 +1,6 @@
 """Read and validate one PhenoBench image/mask pair."""
 
+from hashlib import file_digest
 from pathlib import Path
 
 import cv2
@@ -7,6 +8,11 @@ import numpy as np
 
 CLASS_NAMES = ("background", "crop", "weed")
 IGNORE = 255
+
+
+def sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
 
 
 def remap_mask(raw: np.ndarray) -> np.ndarray:
