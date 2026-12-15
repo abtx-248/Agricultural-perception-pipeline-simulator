@@ -5,4 +5,4 @@ Demonstration project for evaluating agricultural perception technologies. The s
 - [Design, resources, and implementation roadmap](DESIGN.md)
 - [Codex instructions and Milestone 1 acceptance criteria](AGENTS.md)
 
-The first milestone is one annotated PhenoBench image through pretrained ERFNet on CPU, with a predicted mask, comparison overlay, and evaluation report. See [LICENSE](LICENSE) for the project license.
+Milestone 1 evaluates one annotated PhenoBench image with pretrained ERFNet on CPU and saves a predicted mask, comparison overlay and evaluation report. Follow the [installation and validation guide](docs/milestone-1.md) to reproduce the run. See [LICENSE](LICENSE) for the project license.
