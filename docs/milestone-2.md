@@ -13,6 +13,10 @@ python -m pytest -q
 
 From the repository root, run the offline validation. Set `DATASET` to the directory containing `val/images` and `val/semantics`. If you are using the assets fetched in this Codex workspace, that directory is `../assets`, the checkpoint is `../assets/semantic-seg-erfnet.ckpt`, and the baseline source is in `../phenobench-baselines`. For an independent checkout, the default paths below follow the Milestone 1 guide.
 
+From replay.py:
+- "mode": "offline" if capacity is None else "bounded-simulation"
+- "queue_capacity": capacity
+
 ```sh
 DATASET=data/phenobench
 CHECKPOINT=models/semantic-seg-erfnet.ckpt
