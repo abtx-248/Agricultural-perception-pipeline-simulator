@@ -75,8 +75,11 @@ NVIDIA lists the Quadro M1200 at compute capability 5.0. NVIDIA identifies Tenso
 
 Use an isolated environment. Test a simple FP32 engine with that installation's `trtexec`, then verify the ERFNet ONNX parser accepts the chosen opset and exact operation set. Build engines locally for the target GPU and runtime, and compare accuracy, memory and latency before drawing performance conclusions. Stop the experiment at CPU parity if the legacy dependencies cannot be matched. No GPU performance has been measured.
 
-## Milestone 1 verification and remaining decisions
+## Milestone verification and remaining decisions
 
 - See the [Milestone 1 run](docs/milestone-1.md) for the pinned fixture, source and checkpoint hashes, the working CPU environment and the comparison with publisher predictions.
+- [Milestone 2](docs/milestone-2.md) replayed six pinned images in the same order with identical masks and metrics on repeated offline runs. The bounded queue demo processed three frames and dropped three at 2 FPS with one waiting slot and 750 ms of simulated extra service time.
+- The six-image PyTorch baseline differed from Bonn's published masks at 33 of 6,291,456 pixels. Bonn's label was the local runner-up at each affected pixel. The same coordinates reproduced through the single-image command and on Windows/NVIDIA. The investigation is paused. [Issue #4](https://github.com/abtx-248/Agricultural-perception-pipeline-simulator/issues/4)
+- [Milestone 3](docs/milestone-3.md) exported one FP32 NCHW image per invocation at opset 17 and enabled ONNX Runtime CPU in both CLIs. The runtime uses NumPy preprocessing and reads the class order and export provenance from the graph. ONNX and local PyTorch matched on all six pinned masks, with identical per-class IoUs and a maximum end-to-end logit difference of about 0.0000284.
 - Verify redistribution terms before sharing weights, reference predictions or upstream code. Compare local IoU with the official evaluator on the same validation split before reporting benchmark parity.
-- Choose the first recorded run and camera geometry after deterministic single-camera replay works. Set usable latency and queue targets using initial measurements.
+- Choose synthetic camera geometry for Milestone 4 and the first recorded run for Milestone 5. Use the replay measurements to set initial latency and queue targets.

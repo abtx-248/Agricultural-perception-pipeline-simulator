@@ -8,3 +8,5 @@ Demonstration project for evaluating agricultural perception technologies. The s
 Milestone 1 evaluates one annotated PhenoBench image with pretrained ERFNet on CPU and saves a predicted mask, comparison overlay and evaluation report. Follow the [installation and validation guide](docs/milestone-1.md) to reproduce the run. See [LICENSE](LICENSE) for the project license.
 
 Milestone 2 validates a pinned PhenoBench subset and replays it as a single camera at a configurable frame rate. The [replay guide](docs/milestone-2.md) shows the lossless validation and bounded queue commands.
+
+Milestone 3 adds a fixed-shape ERFNet export and ONNX Runtime CPU inference to both commands. The [portable backend guide](docs/milestone-3.md) includes the export, runtime setup, and six-image parity check.

@@ -10,8 +10,11 @@ dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9"]
 
 [project.optional-dependencies]
 erfnet = ["torch>=2.6", "wget==3.2"]
+onnx = ["onnxruntime>=1.20"]
+export = ["onnx>=1.17", "torch>=2.6", "wget==3.2"]
 test = ["pytest>=8"]
 
 [project.scripts]
 perception-evaluate = "perception.cli:main"
 perception-replay = "perception.replay_cli:main"
+perception-export-onnx = "perception.export_onnx:main"
