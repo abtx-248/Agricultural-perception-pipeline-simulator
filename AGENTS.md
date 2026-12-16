@@ -19,3 +19,9 @@ Milestone 1 is a repeatable single-image evaluator for macOS CPU using Python, O
 - Tests exercise RGB/BGR conversion, preservation of integer labels, PhenoBench partial-label remapping (3 → 1 and 4 → 2), explicit ignore handling, wrong shape, unknown labels, absent classes, and a confusion matrix with known values.
 - Report whether the local output was compared with official baseline predictions. Explain differences in image geometry or label policy before interpreting a score.
 - Keep this task scoped to the image path. Replay, ONNX, TensorRT, ground mapping, dashboards and nozzle simulation have later milestones. Any spray behavior in this project is virtual.
+
+## Milestone 2 implementation and acceptance
+
+- Follow the [replay guide](docs/milestone-2.md). Keep the pinned manifest ordered and verify both input digests for each frame.
+- Confirm repeated offline runs produce the same sample order, prediction hashes, and aggregate confusion matrix. Sum counts before calculating aggregate IoU.
+- Verify bounded replay with a fixed service-time test and report real stage latency and drops from an opt-in ERFNet run. Keep simulated capture times and measured processing times distinct.

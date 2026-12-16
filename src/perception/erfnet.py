@@ -1,24 +1,19 @@
 """CPU inference using an explicitly provisioned PhenoBench ERFNet source file."""
 
-from hashlib import file_digest
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from pickle import UnpicklingError
+from time import perf_counter
 
 import numpy as np
 import torch
 
-from perception.phenobench import CLASS_NAMES
+from perception.phenobench import CLASS_NAMES, sha256
 
 IMAGE_SHAPE = (1024, 1024)
 SOURCE_REVISION = "78db625441e54c5b64efabeb0d886d020961665b"
 SOURCE_SHA256 = "6b66058a66b022d01dddef9ea5f84a6946c421ec18699b9746ab9a25306fb5ea"
 CHECKPOINT_SHA256 = "06252edf0e4d75a288d5f2d45bd386393e117454787dad93c5cdaa65e2c66fe2"
-
-
-def sha256(path: Path) -> str:
-    with path.open("rb") as stream:
-        return file_digest(stream, "sha256").hexdigest()
 
 
 def preprocess(rgb: np.ndarray) -> torch.Tensor:
@@ -78,13 +73,27 @@ class ERFNet:
         }
 
     def __call__(self, rgb: np.ndarray) -> np.ndarray:
+        prediction, _ = self.predict_timed(rgb)
+        return prediction
+
+    def predict_timed(self, rgb: np.ndarray) -> tuple[np.ndarray, dict[str, float]]:
         if rgb.shape != (*IMAGE_SHAPE, 3):
             raise ValueError(f"PhenoBench ERFNet expects 1024 × 1024 RGB input, got {rgb.shape}")
         with torch.inference_mode():
-            logits = self.network(preprocess(rgb))
+            started = perf_counter()
+            tensor = preprocess(rgb)
+            prepared = perf_counter()
+            logits = self.network(tensor)
+            inferred = perf_counter()
             expected = (1, len(CLASS_NAMES), *IMAGE_SHAPE)
             if not isinstance(logits, torch.Tensor) or logits.shape != expected:
                 raise ValueError(f"ERFNet must return logits with shape {expected}")
             if not torch.isfinite(logits).all():
                 raise ValueError("ERFNet returned non-finite logits")
-            return logits.argmax(dim=1)[0].to(torch.uint8).numpy()
+            prediction = logits.argmax(dim=1)[0].to(torch.uint8).numpy()
+            decoded = perf_counter()
+        return prediction, {
+            "preprocessing": prepared - started,
+            "inference": inferred - prepared,
+            "postprocessing": decoded - inferred,
+        }
