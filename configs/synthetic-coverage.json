@@ -1,0 +1,108 @@
+{
+  "calibration": {
+    "width": 201,
+    "height": 201,
+    "homography": [
+      [
+        0,
+        -0.01,
+        4
+      ],
+      [
+        0.01,
+        0,
+        -1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "speed_mps": 1,
+  "nozzle_lateral_m": [
+    -0.4,
+    0,
+    0.4
+  ],
+  "footprint_radius_m": 0.17,
+  "command_lead_seconds": 0.15,
+  "estimated_crop_radius_m": 0.07,
+  "dedup_radius_m": 0.08,
+  "min_component_pixels": 20,
+  "plants": [
+    {
+      "id": "W1",
+      "class_id": 2,
+      "x": 3,
+      "y": 0,
+      "radius": 0.07
+    },
+    {
+      "id": "W2",
+      "class_id": 2,
+      "x": 3.2,
+      "y": 0.8,
+      "radius": 0.07
+    },
+    {
+      "id": "W3",
+      "class_id": 2,
+      "x": 4.5,
+      "y": 0,
+      "radius": 0.07
+    },
+    {
+      "id": "C1",
+      "class_id": 1,
+      "x": 4.5,
+      "y": 0.2,
+      "radius": 0.07
+    },
+    {
+      "id": "W4",
+      "class_id": 2,
+      "x": 5.2,
+      "y": 0.4,
+      "radius": 0.07
+    },
+    {
+      "id": "W5",
+      "class_id": 2,
+      "x": 6.5,
+      "y": -0.4,
+      "radius": 0.07
+    }
+  ],
+  "frames": [
+    {
+      "capture_seconds": 0,
+      "ready_seconds": 0.2
+    },
+    {
+      "capture_seconds": 0.5,
+      "ready_seconds": 0.7
+    },
+    {
+      "capture_seconds": 1,
+      "ready_seconds": 1.2
+    },
+    {
+      "capture_seconds": 1.5,
+      "ready_seconds": 1.7
+    },
+    {
+      "capture_seconds": 2,
+      "ready_seconds": 2.2
+    },
+    {
+      "capture_seconds": 2.5,
+      "ready_seconds": 2.7
+    },
+    {
+      "capture_seconds": 3,
+      "ready_seconds": 6.5
+    }
+  ]
+}

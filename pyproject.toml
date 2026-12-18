@@ -18,3 +18,4 @@ test = ["pytest>=8"]
 perception-evaluate = "perception.cli:main"
 perception-replay = "perception.replay_cli:main"
 perception-export-onnx = "perception.export_onnx:main"
+perception-coverage = "perception.virtual_coverage:main"
