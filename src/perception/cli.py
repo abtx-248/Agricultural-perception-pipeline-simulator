@@ -10,6 +10,7 @@ from typing import Callable
 import cv2
 import numpy as np
 
+from perception.backend_cli import add_backend_arguments, load_backend
 from perception.metrics import score
 from perception.phenobench import CLASS_NAMES, IGNORE, read_pair
 
@@ -87,20 +88,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate PhenoBench ERFNet on one annotated image.")
     parser.add_argument("--image", type=Path, required=True, help="Path to the RGB image")
     parser.add_argument("--mask", type=Path, required=True, help="Path to the paired semantic PNG")
-    parser.add_argument("--checkpoint", type=Path, required=True, help="Path to the official ERFNet checkpoint")
-    parser.add_argument("--erfnet-source", type=Path, required=True, help="Path to trusted upstream erfnet_modified.py")
     parser.add_argument("--output", type=Path, required=True, help="Directory for prediction, comparison and metrics")
+    add_backend_arguments(parser)
     args = parser.parse_args()
 
     try:
-        from perception.erfnet import ERFNet
-
-        started = perf_counter()
-        backend = ERFNet(args.erfnet_source, args.checkpoint)
-        backend.metadata["load_seconds"] = perf_counter() - started
+        backend = load_backend(parser, args)
         evaluate_image(args.image, args.mask, args.output, backend, backend.metadata)
     except ImportError as error:
-        parser.exit(1, f"error: install the ERFNet extra with pip install '.[erfnet]': {error}\n")
+        parser.exit(1, f"error: install the backend dependencies with pip install '.[erfnet]' or '.[onnx]': {error}\n")
     except (OSError, ValueError, cv2.error) as error:
         parser.exit(1, f"error: {error}\n")
     print(f"Wrote prediction.png, comparison.png and metrics.json to {args.output}")
